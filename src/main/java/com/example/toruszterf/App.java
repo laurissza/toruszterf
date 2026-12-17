@@ -117,6 +117,17 @@ public class App extends Application {
         return ertek;
     }
 
-
+    private void nevjegy() {
+        Alert alert=new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Névjegy");
+        alert.setHeaderText("Tórusz térfogata");
+        alert.setContentText(
+                "Név: " + NEV + "\n"
+                        + "Csoport: " + CSOPORT + "\n"
+                        + "Dátum: " + DATUM + "\n"
+                        + "Verzió: 1.0"
+        );
+        alert.showAndWait();
+    }
 
 }
