@@ -60,7 +60,7 @@ public class App extends Application {
 
         Button szamitGomb = new Button("Szamitás");
         szamitGomb.setDefaultButton(true);
-        szamitGomb.setOnAction(e -> {});
+        szamitGomb.setOnAction(e -> szamit());
 
         Button nevjegyGomb = new Button("Névjegy");
         nevjegyGomb.setOnAction(e -> {});
@@ -81,4 +81,42 @@ public class App extends Application {
         stage.setScene(new Scene(gyoker, 460, 330));
         stage.show();
     }
+
+
+    private double terfogat (double r, double nagyR){
+        return 2 * Math.PI * Math.PI * nagyR * r * r;
+    }
+
+    private void szamit(){
+        try{
+            double r = beolvas(rMezo, "r");
+            double nagyR= beolvas(nagyRMezo, "R");
+            double v = terfogat(r, nagyR);
+            eredmenyLabel.setText(String.format("Térfogat: %.2f",v));
+        } catch (IllegalArgumentException ex){
+            eredmenyLabel.setText("Térfogat: ");
+            Alert hiba = new Alert(Alert.AlertType.ERROR);
+            hiba.setTitle("Hiba");
+            hiba.setHeaderText("Hibás adat");
+            hiba.setContentText(ex.getMessage());
+            hiba.showAndWait();
+        }
+    }
+
+    private double beolvas (TextField mezo, String nev){
+        String szoveg = mezo.getText().trim().replace(',', '.');
+        double ertek;
+        try{
+            ertek = Double.parseDouble(szoveg);
+        }catch (NumberFormatException ex){
+            throw new IllegalArgumentException("Az " + nev + " értéke nem szám!");
+        }
+        if (ertek <= 0){
+            throw new IllegalArgumentException("Az " + nev + " értéke legyen pozitív!");
+        }
+        return ertek;
+    }
+
+
+
 }
