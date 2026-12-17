@@ -37,11 +37,12 @@ public class App extends Application {
     @Override
     public void start(Stage stage) {
 
-        Label cimLabel = new Label("Tórusz térfogata");
+        Label cimLabel = new Label("Tórusz térfogatának kiszámolása");
         cimLabel.setStyle("-fx-font-size: 18px; -fx-font-weight: bold;");
 
         Label leirasLabel = new Label("A program kiszámítja egy tórusz sugarát.\n"
-                +"Adja meg a generáló kör sugarát (r) és a forgástengely\n"
+
+                +"\nAdjuk meg a generáló kör sugarát (r) és a forgástengely\n"
                 +"és a kör középpontjának távolságát (R)!\n"
                 + "Képlet: V = 2·π²·R·r²");
 
@@ -63,7 +64,7 @@ public class App extends Application {
         szamitGomb.setOnAction(e -> szamit());
 
         Button nevjegyGomb = new Button("Névjegy");
-        nevjegyGomb.setOnAction(e -> {});
+        nevjegyGomb.setOnAction(e -> nevjegy());
 
         Button kilepesGomb = new Button("Kilépés");
         kilepesGomb.setOnAction(e -> Platform.exit());
@@ -120,7 +121,7 @@ public class App extends Application {
     private void nevjegy() {
         Alert alert=new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Névjegy");
-        alert.setHeaderText("Tórusz térfogata");
+        alert.setHeaderText("Tórusz térfogatának kiszámítása");
         alert.setContentText(
                 "Név: " + NEV + "\n"
                         + "Csoport: " + CSOPORT + "\n"
